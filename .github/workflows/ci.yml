@@ -167,7 +167,7 @@ jobs:
           echo "rev=$rev" >> "$GITHUB_OUTPUT"
 
       # Installed from the published release binary rather than run as a
-      # container image. Three reasons, in order of weight:
+      # container image. Two reasons, in order of weight:
       #
       # The archive is verified by signature, so what executes is the binary
       # betterleaks' own release workflow built for this tag, and nothing else.
@@ -194,8 +194,9 @@ jobs:
       # fails this job. That is the right way to fail for a security gate; a
       # re-run once Sigstore recovers clears it.
       #
-      # It is the same delivery the pre-commit hook uses (a Go binary), so the
-      # commit-time scan and this one are one mechanism rather than two.
+      # (Not a reason, but worth knowing: the pre-commit hook builds the same
+      # tag from source, with pre-commit's golang language, so the commit-time
+      # scan and this one run the same version of the scanner, built two ways.)
       #
       # And the scan itself runs anywhere the binary does. The dev container
       # has no cosign, so to reproduce a CI result there, install the same
