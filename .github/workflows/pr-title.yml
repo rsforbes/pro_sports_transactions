@@ -4,11 +4,13 @@
 # `main` — making the title the single thing worth enforcing. Individual
 # commit messages are collapsed at squash and are intentionally not policed.
 #
-# Runs as `pull_request_target` so it also validates forked / Dependabot PRs;
-# it only reads the title and never checks out PR code, so this is safe.
+# Runs on `pull_request`, not `pull_request_target`: GitHub blocks
+# `pull_request_target` by default in public repositories since 2026-12-02,
+# and this job needs only the PR title, which the read-only token that
+# Dependabot, Renovate and fork PRs get can read.
 name: PR Title
-on: # zizmor: ignore[dangerous-triggers] -- only reads the PR title; never checks out PR code
-  pull_request_target:
+on:
+  pull_request:
     types: [opened, edited, synchronize, reopened]
 permissions:
   pull-requests: read
