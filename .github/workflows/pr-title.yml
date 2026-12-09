@@ -6,8 +6,9 @@
 #
 # Runs on `pull_request`, not `pull_request_target`: GitHub blocks
 # `pull_request_target` by default in public repositories since 2026-12-02,
-# and this job needs only the PR title, which the read-only token that
-# Dependabot, Renovate and fork PRs get can read.
+# and this job only reads the PR title, which `pull-requests: read`
+# covers for every PR, Dependabot's and forks' included. (A first-time
+# contributor's fork PR waits for a maintainer to approve its run.)
 name: PR Title
 on:
   pull_request:
